@@ -155,20 +155,15 @@ Trip reports are PDFs submitted to the Lithuanian Mountaineering Association.
 
 ## 5. Verify
 
-The build checks trip-report names and `objective_type`, but not links between activities, objectives and lists, so run both steps.
+The build checks trip-report names and `objective_type`. `scripts/check-site.py` checks the rest: that every objective and list path exists, that no page was silently skipped (for example because of a future date), and that internal links work. CI runs both on every PR and blocks the merge if either fails, so run them first.
 
 ```bash
-# 1. Every objective and list path used by an activity or objective must exist
-grep -rhoE '"/docs/(objectives|lists)/[^"]+/"' content/docs/activities content/docs/objectives | sort -u | while read -r p; do
-  p=${p//\"/}; [ -f "content${p%/}.md" ] || echo "missing: $p"
-done
-
-# 2. The site builds, and the activity appears on its objective page
-hugo build --gc --minify
+hugo build --gc --minify --panicOnWarning
+python3 scripts/check-site.py
 grep -c "<activity title>" public/docs/objectives/<objective-slug>/index.html
 ```
 
-The first command prints nothing when everything is fine. The second should print `1` or more. For a list objective, also confirm the progress line on the list page changed as expected. `public/` and `resources/` are build output and are gitignored, so never edit them.
+The check script should print `Site checks passed.` The last command should print `1` or more. For a list objective, also confirm the progress line on the list page changed as expected. `public/` and `resources/` are build output and are gitignored, so never edit them.
 
 ## 6. Committing
 
