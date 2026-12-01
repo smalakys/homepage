@@ -1,6 +1,6 @@
 ---
 title: "Snow Leopard Peaks"
-weight: 3
+weight: 4
 date: 2026-01-01
 ---
 
