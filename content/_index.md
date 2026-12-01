@@ -27,9 +27,9 @@ I climb mostly in the Alps and the Tatras, and run the occasional ultramarathon.
 - {{< list-progress list="/docs/lists/tatra-8000fters" >}}
 - {{< list-progress list="/docs/lists/snow-leopard-peaks" >}}
 
+{{<button href="/docs/lists/trip-reports/">}}Trip reports{{</button>}}
 {{<button href="/docs/lists/alps-4000ers/">}}Alps 4000ers{{</button>}}
 {{<button href="/docs/activities/">}}All activities{{</button>}}
-{{<button href="/docs/lists/trip-reports/">}}Trip reports{{</button>}}
 
 ## Tools
 

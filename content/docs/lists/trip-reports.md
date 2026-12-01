@@ -1,6 +1,6 @@
 ---
-title: "Alpinism Trip Reports"
-weight: 4
+title: "Trip Reports"
+weight: 1
 date: 2026-01-01
 layout: "trip-reports"
 ---
