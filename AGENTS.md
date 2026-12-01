@@ -81,10 +81,13 @@ Every activity links to exactly one objective, and objectives may belong to list
 ```bash
 git submodule update --init      # first time only, fetches the theme
 hugo server                      # live preview
-hugo build --gc --minify         # the same build CI runs; must pass with no errors
+hugo build --gc --minify --panicOnWarning   # the build CI runs; warnings fail it
+python3 scripts/check-site.py               # CI's content and link checks
 ```
 
-Before finishing a change, build the site and look at the pages you touched, including at phone width.
+Every pull request runs both commands in `.github/workflows/ci.yaml`, and `main` only accepts a PR once they pass. `scripts/check-site.py` catches what the build lets through: front matter pointing at a missing objective or list, pages Hugo silently skipped (future-dated or drafts), and broken internal links or anchors.
+
+Before finishing a change, run both, then look at the pages you touched, including at phone width.
 
 ## Content rules
 
