@@ -92,7 +92,8 @@ $hint-borders: (
   }
 
   .award-badge {
-    display: inline-block;
+    display: block;
+    width: fit-content;
     margin-top: $padding-8;
     font-weight: 600;
     white-space: nowrap;

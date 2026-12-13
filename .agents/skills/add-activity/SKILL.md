@@ -150,7 +150,7 @@ race_time: "15:04:26"
 Trip reports are PDFs submitted to the Lithuanian Mountaineering Association.
 
 1. Put the PDF in `static/reports/<year>-<slug>.pdf`. Keep it small; the existing ones are 4-11 MB, so compress before committing if you can.
-2. Add an entry to `data/trip-reports.yaml` (fields: `title`, `detail`, `date`, `category`, `file`, and optionally `award` with `medal`, `title`, `category`).
+2. Add an entry to `data/trip-reports.yaml` (fields: `title`, `detail`, `date`, `category`, `file`, and optionally `awards`, a list of `medal`, `title`, `category`, best first).
 3. Set `report: "<file>"` on **every** activity from that trip. The value must equal the entry's `file` exactly, otherwise the build fails with a clear error.
 
 ## 5. Verify
